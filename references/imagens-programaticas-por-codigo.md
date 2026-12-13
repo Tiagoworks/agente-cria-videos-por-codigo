@@ -2,7 +2,7 @@
 
 Gere arquivos de imagem estática (PNG ou WebP) por código: Open Graph (OG images), thumbnails de vídeo, cards sociais, capas de carrossel e banners em lote com tipografia exata.
 
-- **Fora de escopo:** delegue meta tags SEO ou interfaces web para `criar-site-e-app` e diagramas técnicos vetoriais, fluxogramas ou arquiteturas em SVG para `criar-diagramas`.
+- **Fora de escopo:** delegue meta tags SEO ou interfaces web para `criar-sites-e-web-apps` e diagramas técnicos vetoriais, fluxogramas ou arquiteturas em SVG para `diagramas-visuais-html-svg`.
 
 ## Dimensões padrão por destino
 

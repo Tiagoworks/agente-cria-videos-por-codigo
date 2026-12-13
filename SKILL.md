@@ -1,6 +1,6 @@
 ---
-name: criar-videos
-description: "Agent Skill de vídeo programático e geração de imagens por código. Acione automaticamente quando o usuário pedir para programar ou renderizar vídeos em HTML, CSS, JS e GSAP para MP4 via Chrome headless e FFmpeg, áudio-primeiro com TTS, legendas karaokê ASS e auto-ducking, vídeo 3D e shaders offline em Three.js, animações matemáticas com ManimCE, migrar projetos de Remotion ou gerar imagens programáticas por código (OG images em PNG/WebP, thumbnails e cards sociais via Satori, Playwright ou sharp). Não acione para escrever prompts de geração ou edição de vídeo por IA (criador-de-prompts-de-video), prompts de geradores de imagem IA (criador-de-prompts), animações interativas ou cenas 3D de sites (criar-site-e-app), edição manual em editores visuais nem diagramas técnicos em SVG (criar-diagramas)."
+name: criar-videos-por-codigo
+description: "Agent Skill de vídeo programático e geração de imagens por código. Acione automaticamente quando o usuário pedir para programar ou renderizar vídeos em HTML, CSS, JS e GSAP para MP4 via Chrome headless e FFmpeg, áudio-primeiro com TTS, legendas karaokê ASS e auto-ducking, vídeo 3D e shaders offline em Three.js, animações matemáticas com ManimCE, migrar projetos de Remotion ou gerar imagens programáticas por código (OG images em PNG/WebP, thumbnails e cards sociais via Satori, Playwright ou sharp). Não acione para escrever prompts de geração ou edição de vídeo por IA (prompts-para-geradores-de-video), prompts de geradores de imagem IA (criador-de-prompts-para-ia), animações interativas ou cenas 3D de sites (criar-sites-e-web-apps), edição manual em editores visuais nem diagramas técnicos em SVG (diagramas-visuais-html-svg)."
 license: Apache-2.0
 metadata:
   author: Tiagoworks
@@ -37,7 +37,7 @@ metadata:
 
 # Vídeo programático e renderização por código
 
-Produza e renderize vídeos e imagens estáticas **via código** em HTML/CSS/JS/GSAP + Chrome headless + FFmpeg, Three.js offline, ManimCE e Satori/Playwright/sharp. Para escrever prompts cinematográficos ou direção de câmera para geradores de vídeo IA, redirecione para `criador-de-prompts-de-video`.
+Produza e renderize vídeos e imagens estáticas **via código** em HTML/CSS/JS/GSAP + Chrome headless + FFmpeg, Three.js offline, ManimCE e Satori/Playwright/sharp. Para escrever prompts cinematográficos ou direção de câmera para geradores de vídeo IA, redirecione para `prompts-para-geradores-de-video`.
 
 ## Arquitetura de vídeo programático
 

@@ -2,7 +2,7 @@
 
 Crie animações matemáticas, provas visuais, gráficos dinâmicos e vídeos didáticos em Python com **Manim Community Edition (ManimCE)**.
 
-- **Fora de escopo:** delegue diagramas matemáticos ou gráficos estáticos em SVG para `criar-diagramas`.
+- **Fora de escopo:** delegue diagramas matemáticos ou gráficos estáticos em SVG para `diagramas-visuais-html-svg`.
 
 ## Separação estrita de API (ManimCE vs. ManimGL)
 

@@ -1,6 +1,6 @@
 # Paralaxe 2.5D, ritmo e shot list programático
 
-Para direção cinematográfica, lentes, continuidade e prompts de geradores de vídeo IA, redirecione para `criador-de-prompts-de-video`.
+Para direção cinematográfica, lentes, continuidade e prompts de geradores de vídeo IA, redirecione para `prompts-para-geradores-de-video`.
 
 ## Fatores de paralaxe 2.5D em CSS e GSAP
 

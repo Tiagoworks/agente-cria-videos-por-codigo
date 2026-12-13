@@ -281,7 +281,7 @@ SOFTWARE.
 
 Modificações realizadas por Tiagoworks:
 - Unificação das skills hyperframes e cameraman na skill modular
-  criar-videos (versão 2.1.0), expandida para vídeo, áudio-primeiro, 3D
+  criar-videos-por-codigo (versão 2.1.0), expandida para vídeo, áudio-primeiro, 3D
   offline, animações matemáticas e imagem programática por código.
 - Tradução e adaptação para português do Brasil com carregamento contextual
   em references/pipeline-video-programatico-ffmpeg.md,

@@ -2,7 +2,7 @@
 
 Renderize cenas 3D e shaders GLSL offline para vídeo MP4 em Three.js.
 
-- **Fora de escopo:** delegue cenas 3D interativas em sites (`OrbitControls`, raycasting, eventos de mouse) para `criar-site-e-app` e vistas isométricas ou diagramas explodidos estáticos para `criar-diagramas`.
+- **Fora de escopo:** delegue cenas 3D interativas em sites (`OrbitControls`, raycasting, eventos de mouse) para `criar-sites-e-web-apps` e vistas isométricas ou diagramas explodidos estáticos para `diagramas-visuais-html-svg`.
 
 ## Determinismo de quadro em Three.js e WebGL2
 
