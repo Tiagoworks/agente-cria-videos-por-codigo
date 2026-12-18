@@ -1,5 +1,7 @@
 # Imagens programáticas por código (PNG e WebP)
 
+**Quando usar:** ao gerar imagens estáticas PNG ou WebP por código (OG images, thumbnails, cards sociais e banners em lote).
+
 Gere arquivos de imagem estática (PNG ou WebP) por código: Open Graph (OG images), thumbnails de vídeo, cards sociais, capas de carrossel e banners em lote com tipografia exata.
 
 - **Fora de escopo:** delegue meta tags SEO ou interfaces web para `criar-sites-e-web-apps` e diagramas técnicos vetoriais, fluxogramas ou arquiteturas em SVG para `diagramas-visuais-html-svg`.

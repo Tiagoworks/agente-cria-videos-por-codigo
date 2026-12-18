@@ -1,6 +1,8 @@
 # Pipeline de vídeo programático em HTML, GSAP e FFmpeg
 
-<!-- Derivado de heygen-com/hyperframes (Apache-2.0); modificado por Tiagoworks. -->
+*Derivado de heygen-com/hyperframes (Apache-2.0); modificado por Tiagoworks.*
+
+**Quando usar esta referência:** ao montar composição determinística HTML/CSS/JS/GSAP, captura headless em Playwright, codificação FFmpeg (MP4 BT.709, overlays transparentes ProRes 4444/WebM alpha, GIF com loop count, timeline OpenTimelineIO) ou auditoria obrigatória com `ffprobe`.
 
 ## Regras agnósticas de determinismo Web e GSAP
 
@@ -10,6 +12,7 @@ Qualquer variação ligada ao relógio do sistema ou à rede produz quadros inco
 - **Relógio virtual opcional (para libs sem `.seek()`):** em cenas Canvas, WebGL ou Lottie que leem `performance.now()` ou `requestAnimationFrame` internamente, injete um shim de relógio virtual via `addInitScript` que preserve primeiro `window.__nativeRAF = window.requestAnimationFrame.bind(window)` antes de sobrescrever `window.requestAnimationFrame` e `performance.now`, enfileirando os callbacks virtuais para disparar exatamente no tempo `t = frame / fps` a cada passo da captura.
 - **Zero conflito de `transform`:** não aplique `transform` em CSS no mesmo elemento animado pelo GSAP; deixe o GSAP controlar integralmente posição, escala e rotação.
 - **Nunca animar visibilidade no container `.clip` raiz:** não anime `display`, `visibility` ou `autoAlpha` no container `.clip` raiz da cena; aplique a guarda de opacidade/visibilidade sempre no elemento filho interno (ex.: `.clip > .cena-conteudo`) para preservar layout, medição e fluxo da timeline.
+- **SVG draw-on inicializado em CSS:** defina `stroke-dasharray` e `stroke-dashoffset` no CSS antes do quadro `0` e anime apenas `strokeDashoffset` no GSAP para garantir seeks rápidos no headless sem custo de layout por quadro.
 - **Fontes locais sem rede:** carregue todas as fontes via `@font-face` apontando para arquivos `.woff2` locais antes do quadro `0`, sem depender de CDNs externos durante o render.
 - **Áudio estruturado para J-cuts e L-cuts:** declare trilhas em elementos `<audio id="..." src="..." data-start="0.0" data-trim-in="0.0">` com offsets explícitos em segundos. No muxing FFmpeg, isso permite implementar **J-cuts** (áudio da cena seguinte entra antes do corte visual) e **L-cuts** (áudio da cena anterior continua sobre o início da cena seguinte) com precisão de milissegundos.
 
@@ -102,6 +105,8 @@ const pngBuffer = await page.screenshot({ type: "png", omitBackground: true });
 
 Como alternativa experimental apenas em `chrome-headless-shell` no Linux, o protocolo CDP `HeadlessExperimental.beginFrame` avança o compositor diretamente por quadro sem esperar `rAF`. Evite esse caminho em overlays transparentes, pois `beginFrame` não preserva canal alpha.
 
+**Fallback sem Playwright (CDP direto):** se `chromium` estiver instalado no ambiente sem `playwright`, a captura determinística pode ser dirigida via **CDP direto** (`Page.setDocumentContent` + `Runtime.evaluate` em `window.__seekFrame` + `Page.captureScreenshot` enviado ao FFmpeg via `image2pipe`), contornando também ambientes sandbox onde `127.0.0.1` é bloqueado.
+
 2. **Opção sem arquivos temporários (`image2pipe` via `stdin`):** envie cada `pngBuffer` diretamente para o `stdin` do processo FFmpeg:
 
 ```bash
@@ -145,6 +150,12 @@ ffmpeg -y -framerate 120 -start_number 0 -i frames/frame_%06d.png \
        -c:v prores_ks -profile:v 4 -pix_fmt yuva444p10le overlay.mov
      ```
 
+   - **GIF otimizado com loop count (para previews, docs e redes):** gere paleta dedicada em 2 passos (`-loop 0` infinito, `-loop 1` uma vez):
+     ```bash
+     ffmpeg -y -framerate 15 -start_number 0 -i frames/frame_%06d.png        -vf "fps=15,scale=720:-1:flags=lanczos,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse"        -loop 0 preview.gif
+     ```
+   - **Timeline editável (OpenTimelineIO):** quando o projeto precisar seguir para edição fina no DaVinci Resolve, Premiere ou Final Cut, exporte cortes, overlays ProRes 4444 e trilhas de áudio/SFX em um arquivo `.otio` preservando timecodes e nomes de faixas.
+
 6. **Muxing com áudio normalizado (`loudnorm` em -14 LUFS) sem `-shortest` cego:** evite `-shortest` isolado (ele pode cortar o vídeo antes do fim se a narração acabar antes da animação). Fixe a duração exata com `-t <duracao>`, complete silêncio final com `apad` e normalize o volume para plataformas digitais com `loudnorm=I=-14:TP=-1.5:LRA=11`:
 
 ```bash
@@ -160,9 +171,9 @@ ffmpeg -y -framerate 30 -start_number 0 -i frames/frame_%06d.png -i audio.wav \
 
 ```bash
 ffmpeg -y -i output_com_audio.mp4 \
-  -vf "pad=ceil(iw/2)*2:ceil(ih/2)*2,subtitles=legendas.ass:fontsdir=./fonts" \
+  -vf "pad=ceil(iw/2)*2:ceil(ih/2)*2,subtitles=legendas.ass:fontsdir=./fonts,scale=out_color_matrix=bt709:out_range=tv" \
   -c:v libx264 -pix_fmt yuv420p -movflags +faststart -crf 18 \
-  -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+  -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv \
   -c:a copy output_legendado.mp4
 ```
 
@@ -201,3 +212,15 @@ Antes de entregar, confirme e corrija se faltar:
 3. Configure o FFmpeg com `-start_number 0` (em disco) ou `image2pipe`, filtro `pad` para dimensões pares, `-pix_fmt yuv420p` (ou `yuva420p`/`yuva444p10le` com `alpha_mode="1"` para transparência), `-movflags +faststart`, tags BT.709, `loudnorm=I=-14:TP=-1.5:LRA=11` e `-t` com `apad`.
 4. Em vídeos `9:16`, respeite as safe zones de `1080x1920` e aprove o loop de QA (contact sheet + rascunho 15 fps) antes do render final.
 5. Execute o comando `ffprobe` acima e entregue o resumo literal dos metadados confirmando resolução, `fps`, `pix_fmt`, `color_space` e duração real.
+
+## Sub-referências (aprofundamento)
+
+Carregue sob demanda apenas quando a tarefa exigir motor 3D, Manim, migração ou render remoto:
+
+| Sub-referência | Quando abrir |
+| :--- | :--- |
+| `references/sub/video-3d-blender-python-mcp.md` | Cenas e animações 3D reais via Blender Python (`bpy`) ou Blender MCP. |
+| `references/sub/video-3d-threejs-e-shaders.md` | Shaders GLSL ou 3D WebGL2/WebGPU offline com Three.js. |
+| `references/sub/videos-matematicos-manim.md` | Animações matemáticas, provas visuais e gráficos didáticos com ManimCE. |
+| `references/sub/migracao-remotion-e-licenca.md` | Migração de projetos React/Remotion ou dúvidas sobre licença Remotion. |
+| `references/sub/renderizacao-mcp-remota.md` | Delegação confirmada de render pesado para servidor MCP remoto. |

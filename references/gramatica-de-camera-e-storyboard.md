@@ -1,5 +1,7 @@
 # Paralaxe 2.5D, ritmo e shot list programático
 
+**Quando usar:** ao estruturar paralaxe 2.5D, ritmo de cortes, duração de planos e shot list programático em CSS/GSAP.
+
 Para direção cinematográfica, lentes, continuidade e prompts de geradores de vídeo IA, redirecione para `prompts-para-geradores-de-video`.
 
 ## Fatores de paralaxe 2.5D em CSS e GSAP
